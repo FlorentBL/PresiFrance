@@ -2,7 +2,7 @@
   "meta": {
     "election": 2027,
     "avertissement": "Liste établie à partir de sources de presse ; elle n'a aucune valeur officielle. La liste officielle est publiée par le Conseil constitutionnel après validation des parrainages. Les noms sont classés par ordre alphabétique.",
-    "dateVerification": "2026-11-16"
+    "dateVerification": "2026-11-23"
   },
   "candidats": [
     {
@@ -111,12 +111,12 @@
       "prenom": "Dominique",
       "nom": "de Villepin",
       "parti": "La France humaniste",
-      "statut": "pressenti",
-      "dateDeclaration": null,
-      "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/je-ne-suis-pas-encore-candidat-a-la-presidentielle-2027-indique-dominique-de-villepin_8265395.html",
-      "sourceLabel": "Franceinfo, « \"Je ne suis pas encore candidat\" à la présidentielle 2027, indique Dominique de Villepin » (03/11/2026)",
-      "dateVerification": "2026-11-09",
-      "note": "A déclaré le 3 novembre 2026 sur France Inter ne pas être « encore » candidat ; présenté comme candidat par d'autres médias."
+      "statut": "declare",
+      "dateDeclaration": "2026-11-20",
+      "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372",
+      "sourceLabel": "LCP-Assemblée nationale, « Présidentielle 2027: Dominique de Villepin officiellement candidat à l'Élysée » (20/11/2026)",
+      "dateVerification": "2026-11-23",
+      "note": "A annoncé sa candidature le 20 novembre 2026 lors d'une conférence de presse à Paris."
     },
     {
       "slug": "nicolas-dupont-aignan",
@@ -317,11 +317,12 @@
       "prenom": "François",
       "nom": "Ruffin",
       "parti": "Debout !",
-      "statut": "declare",
+      "statut": "retire",
       "dateDeclaration": null,
-      "sourceUrl": "https://www.france24.com/fr/france/20260524-france-presidentielle-2027-qui-sont-les-candidats-officiellement-declares",
-      "sourceLabel": "France 24, « Présidentielle 2027 : qui sont les candidats officiellement déclarés ? » (mis à jour le 11/10/2026)",
-      "dateVerification": "2026-10-25"
+      "sourceUrl": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+      "sourceLabel": "LCP-Assemblée nationale, « François Ruffin se retire de la présidentielle 2027 sans soutenir aucun des candidats de gauche encore en lice » (21/11/2026)",
+      "dateVerification": "2026-11-23",
+      "note": "A retiré sa candidature le 21 novembre 2026 par un communiqué, sans soutenir aucun autre candidat."
     },
     {
       "slug": "marine-tondelier",
@@ -549,6 +550,17 @@
       "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
       "sourceLabel": "franceinfo, « PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ? » (36 candidats au 09/11/2026)",
       "dateVerification": "2026-11-16"
+    },
+    {
+      "slug": "serge-tinland",
+      "prenom": "Serge",
+      "nom": "Tinland",
+      "parti": "à confirmer",
+      "statut": "declare",
+      "dateDeclaration": null,
+      "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+      "sourceLabel": "franceinfo, « PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ? » (38 candidats au 17/11/2026)",
+      "dateVerification": "2026-11-23"
     }
   ]
 }
