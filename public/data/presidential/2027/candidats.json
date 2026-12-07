@@ -2,7 +2,7 @@
   "meta": {
     "election": 2027,
     "avertissement": "Liste établie à partir de sources de presse ; elle n'a aucune valeur officielle. La liste officielle est publiée par le Conseil constitutionnel après validation des parrainages. Les noms sont classés par ordre alphabétique.",
-    "dateVerification": "2026-11-30"
+    "dateVerification": "2026-12-07"
   },
   "candidats": [
     {
@@ -77,11 +77,12 @@
       "prenom": "Karim",
       "nom": "Bouamrane",
       "parti": "Parti socialiste",
-      "statut": "declare",
+      "statut": "retire",
       "dateDeclaration": null,
-      "sourceUrl": "https://www.france24.com/fr/france/20260524-france-presidentielle-2027-qui-sont-les-candidats-officiellement-declares",
-      "sourceLabel": "France 24, « Présidentielle 2027 : qui sont les candidats officiellement déclarés ? » (mis à jour le 11/10/2026)",
-      "dateVerification": "2026-10-25"
+      "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
+      "sourceLabel": "Public Sénat, « Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann » (03/12/2026)",
+      "dateVerification": "2026-12-07",
+      "note": "A retiré sa candidature le 3 décembre 2026 sur BFMTV-RMC et soutient Raphaël Glucksmann."
     },
     {
       "slug": "juan-branco",
@@ -159,10 +160,10 @@
       "parti": "à confirmer",
       "statut": "pressenti",
       "dateDeclaration": null,
-      "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373",
-      "sourceLabel": "LCP-Assemblée nationale, « Présidentielle 2027 : la liste des candidats déjà en lice et des prétendants » (mis à jour le 14/10/2026)",
-      "dateVerification": "2026-10-25",
-      "note": "Prépare une éventuelle candidature ; décision annoncée pour décembre ou janvier selon la source."
+      "sourceUrl": "https://www.cnews.fr/france/2026-11-28/presidentielle-2027-au-mois-de-janvier-ou-fevrier-il-y-aura-une-prise-de-decision",
+      "sourceLabel": "CNews, « Présidentielle 2027 : « Au mois de janvier ou février, il y aura une prise de décision », François Hollande laisse planer le doute sur sa candidature » (28/11/2026)",
+      "dateVerification": "2026-12-07",
+      "note": "N'a pas annoncé de décision ; a indiqué le 28 novembre 2026 qu'il se prononcerait en janvier ou février 2027."
     },
     {
       "slug": "anasse-kazib",
@@ -331,10 +332,10 @@
       "parti": "Les Écologistes",
       "statut": "declare",
       "dateDeclaration": null,
-      "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373",
-      "sourceLabel": "LCP-Assemblée nationale, « Présidentielle 2027 : la liste des candidats déjà en lice et des prétendants » (mis à jour le 14/10/2026)",
-      "dateVerification": "2026-10-25",
-      "note": "Candidature maintenue ; nouveau vote des adhérents prévu en décembre selon la source."
+      "sourceUrl": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html",
+      "sourceLabel": "franceinfo, « Marine Tondelier annonce que Les Ecologistes ont conclu un accord avec LFI et souhaite \"faire campagne pour que Jean-Luc Mélenchon gagne\" la présidentielle » (30/11/2026)",
+      "dateVerification": "2026-12-07",
+      "note": "A annoncé le 30 novembre 2026 un accord de coalition avec La France insoumise en faveur de Jean-Luc Mélenchon ; les adhérents des Écologistes se prononcent du 10 au 13 décembre 2026."
     },
     {
       "slug": "eric-zemmour",
