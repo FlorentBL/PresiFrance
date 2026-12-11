@@ -7,7 +7,8 @@
 #   - part de main propre et à jour ; seuls des changements sous public/data/ ou dans
 #     scripts/data-sources-2027.json peuvent être présents (édition des candidats/calendrier) ;
 #   - la mise en ligne n'a lieu que si TOUT ce qui diffère de la version en production
-#     (tag git `prod`) est sous public/data/, docs/ (non servi) ou dans scripts/data-sources-2027.json :
+#     (tag git `prod`) est sous public/data/, docs/ (non servi), dans scripts/data-sources-2027.json
+#     dans DATA.md ou dans ce script (non servis, hors build) :
 #     du code non publié bloque la mise en ligne automatique (feu vert de Florent requis) ;
 #   - sondages : refus si le nombre de sondages baisse (probable échec d'analyse de Wikipédia) ;
 #   - typecheck, tests et build doivent passer avant le déploiement.
@@ -21,11 +22,31 @@ DEPLOY=1
 [ "${1:-}" = "--no-deploy" ] && DEPLOY=0
 TODAY=$(date +%Y-%m-%d)
 ALLOWED='^(public/data/|docs/|scripts/data-sources-2027\.json$)'
+# Écart prod..main toléré pour la mise en ligne : les données, plus DATA.md et ce script (ni servis, ni utilisés par le build).
+DEPLOY_ALLOWED='^(public/data/|docs/|DATA\.md$|scripts/data-sources-2027\.json$|scripts/update-data-2027\.sh$)'
 POLLS=public/data/presidential/polls-2027-round1.json
 
 log() { echo "[data-2027] $*"; }
 # Lit des chemins sur l'entrée standard ; vrai si tous sont autorisés (données).
 only_allowed() { [ -z "$(grep -Ev "$ALLOWED")" ]; }
+only_deployable() { [ -z "$(grep -Ev "$DEPLOY_ALLOWED")" ]; }
+
+# Environnement des missions Timon (routines) : ~ et ~/Library/Preferences/.wrangler y sont en lecture seule,
+# donc l'OAuth de wrangler ne se renouvelle pas et git n'a pas d'identifiants https par défaut.
+# - Cloudflare : clé dédiée du coffre Timon PRESIFRANCE_CLOUDFLARE_API_TOKEN (sinon CLOUDFLARE_API_TOKEN déjà fourni) ;
+#   journaux et configuration de wrangler déplacés dans /tmp. Hors mission sans clé, wrangler garde sa connexion habituelle.
+# - GitHub : pushes (main et tag prod du postdeploy) via le credential helper de gh, s'il est connecté.
+#   Les variables GIT_CONFIG_* valent pour tous les git lancés par ce script, y compris le postdeploy de npm.
+if [ -n "${PRESIFRANCE_CLOUDFLARE_API_TOKEN:-}" ]; then CLOUDFLARE_API_TOKEN="$PRESIFRANCE_CLOUDFLARE_API_TOKEN"; export CLOUDFLARE_API_TOKEN; fi
+export WRANGLER_LOG_PATH="${WRANGLER_LOG_PATH:-/tmp/wrangler-logs}" WRANGLER_SEND_METRICS=false
+if [ -n "${TIMON_MISSION_ID:-}" ]; then
+  export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/presifrance-wrangler-config}"; mkdir -p "$XDG_CONFIG_HOME"
+fi
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  export GIT_CONFIG_COUNT=2 \
+    GIT_CONFIG_KEY_0='credential.https://github.com.helper' GIT_CONFIG_VALUE_0='' \
+    GIT_CONFIG_KEY_1='credential.https://github.com.helper' GIT_CONFIG_VALUE_1='!gh auth git-credential'
+fi
 
 # 1. Dépôt : main, sans changement hors données, à jour.
 [ "$(git branch --show-current)" = "main" ] || { log "ERREUR : la branche active n'est pas main."; exit 2; }
@@ -98,16 +119,24 @@ fi
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse prod)" ]; then
   log "production à jour ($(git rev-parse --short prod))."; exit 0
 fi
-if ! git diff --name-only prod HEAD | only_allowed; then
+if ! git diff --name-only prod HEAD | only_deployable; then
   log "MISE EN LIGNE REFUSÉE : du code non publié sépare la production ($(git rev-parse --short prod)) de main :"
-  git diff --name-only prod HEAD | grep -Ev "$ALLOWED" | sed 's/^/  /'
+  git diff --name-only prod HEAD | grep -Ev "$DEPLOY_ALLOWED" | sed 's/^/  /'
   exit 5
 fi
 [ $DEPLOY -eq 1 ] || { log "--no-deploy : mise en ligne non lancée."; exit 0; }
+if [ -n "${TIMON_MISSION_ID:-}" ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+  log "ERREUR : clé Cloudflare absente de la mission (wrangler ne peut pas se connecter depuis une mission)."
+  log "  Florent : créer un jeton API Cloudflare dédié (Workers presifrance) et le donner au projet presifrance"
+  log "  dans Timon (page Secrets) sous le nom PRESIFRANCE_CLOUDFLARE_API_TOKEN."
+  exit 6
+fi
 npm run deploy >/tmp/presifrance-deploy.log 2>&1 || { tail -30 /tmp/presifrance-deploy.log; log "ERREUR : déploiement."; exit 6; }
 for p in / /sondages-presidentielle-2027 /parrainages /presidentielle-2027; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "https://presifrance.fr$p")
   log "production $p : HTTP $code"
   [ "$code" = "200" ] || exit 6
 done
-log "mis en ligne : $(git rev-parse --short HEAD)."
+remote_prod=$(git ls-remote origin refs/tags/prod | cut -f1)
+[ "$remote_prod" = "$(git rev-parse HEAD)" ] || { log "ERREUR : tag prod non poussé sur origin (${remote_prod:-absent})."; exit 6; }
+log "mis en ligne : $(git rev-parse --short HEAD) (tag prod poussé)."
