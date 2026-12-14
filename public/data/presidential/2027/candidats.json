@@ -2,7 +2,7 @@
   "meta": {
     "election": 2027,
     "avertissement": "Liste établie à partir de sources de presse ; elle n'a aucune valeur officielle. La liste officielle est publiée par le Conseil constitutionnel après validation des parrainages. Les noms sont classés par ordre alphabétique.",
-    "dateVerification": "2026-12-07"
+    "dateVerification": "2026-12-14"
   },
   "candidats": [
     {
@@ -330,12 +330,12 @@
       "prenom": "Marine",
       "nom": "Tondelier",
       "parti": "Les Écologistes",
-      "statut": "declare",
+      "statut": "retire",
       "dateDeclaration": null,
-      "sourceUrl": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html",
-      "sourceLabel": "franceinfo, « Marine Tondelier annonce que Les Ecologistes ont conclu un accord avec LFI et souhaite \"faire campagne pour que Jean-Luc Mélenchon gagne\" la présidentielle » (30/11/2026)",
-      "dateVerification": "2026-12-07",
-      "note": "A annoncé le 30 novembre 2026 un accord de coalition avec La France insoumise en faveur de Jean-Luc Mélenchon ; les adhérents des Écologistes se prononcent du 10 au 13 décembre 2026."
+      "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+      "sourceLabel": "franceinfo, « Présidentielle 2027 : qui sont les candidats déjà déclarés ? » (mis à jour le 14/12/2026)",
+      "dateVerification": "2026-12-14",
+      "note": "A retiré sa candidature le 13 décembre 2026, après le vote des adhérents des Écologistes approuvant l'accord de coalition avec La France insoumise en faveur de Jean-Luc Mélenchon."
     },
     {
       "slug": "eric-zemmour",
