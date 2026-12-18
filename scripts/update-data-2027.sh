@@ -39,6 +39,9 @@ only_deployable() { [ -z "$(grep -Ev "$DEPLOY_ALLOWED")" ]; }
 #   Les variables GIT_CONFIG_* valent pour tous les git lancés par ce script, y compris le postdeploy de npm.
 if [ -n "${PRESIFRANCE_CLOUDFLARE_API_TOKEN:-}" ]; then CLOUDFLARE_API_TOKEN="$PRESIFRANCE_CLOUDFLARE_API_TOKEN"; export CLOUDFLARE_API_TOKEN; fi
 export WRANGLER_LOG_PATH="${WRANGLER_LOG_PATH:-/tmp/wrangler-logs}" WRANGLER_SEND_METRICS=false
+# gh garde sa configuration (connexion) à l'emplacement d'origine, figé avant le déplacement de XDG_CONFIG_HOME
+# pour wrangler en mission : sinon `gh auth status` et le credential helper ne la trouvent plus (suivi n°811).
+export GH_CONFIG_DIR="${GH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/gh}"
 if [ -n "${TIMON_MISSION_ID:-}" ]; then
   export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/presifrance-wrangler-config}"; mkdir -p "$XDG_CONFIG_HOME"
 fi
